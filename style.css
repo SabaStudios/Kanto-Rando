@@ -1,0 +1,184 @@
+body {
+  margin: 0;
+  background: #b9d9a3;
+  font-family: 'Press Start 2P', cursive, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  user-select: none;
+}
+
+/* New wrapper for title + slot machine */
+.game-container {
+  display: flex;
+  flex-direction: column; /* Stack title above game */
+  align-items: center;    /* Center horizontally */
+  justify-content: center;
+}
+
+/* Keep existing game-wrapper layout */
+.game-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between lights and machine */
+}
+
+/* Title styling stays the same */
+.title-arc {
+  text-align: center;
+  margin-bottom: 15px; /* Space between title and machine */
+}
+
+.game-title {
+  display: inline-block;
+  font-family: 'Press Start 2P', cursive, monospace;
+  font-size: 28px;
+  color: #fff799; /* warm arcade yellow */
+  text-shadow:
+    2px 2px #2a5d34, /* dark green outline */
+    0 0 10px rgba(255, 255, 150, 0.9), /* neon glow */
+    0 0 20px rgba(255, 255, 0, 0.7),
+    0 0 30px rgba(255, 220, 0, 0.5);
+  transform: rotate(-2deg); /* slight tilt for retro feel */
+  padding: 12px 25px;
+  border: 4px solid #2a5d34;
+  border-radius: 50px;
+  background: #7bc77b; /* matches slot machine body */
+  box-shadow: 0 0 20px rgba(255, 255, 0, 0.6), inset 0 0 15px #4caf50;
+  position: relative;
+}
+
+/* Make it appear slightly arched */
+.title-arc {
+  transform: perspective(600px) rotateX(15deg);
+}
+
+/* === BIG LIGHTS ON SIDES === */
+.lights-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 400px;
+}
+
+.light {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffcc00;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.9);
+  opacity: 0.2;
+  transition: opacity 0.1s, background 0.1s, box-shadow 0.1s;
+}
+
+.light.on {
+  background: #fff799;
+  opacity: 1;
+  box-shadow: 0 0 15px rgba(255, 255, 200, 1), 0 0 25px rgba(255, 255, 0, 1);
+}
+
+/* === GAME MACHINE === */
+.game-corner {
+  background: #7bc77b;
+  border: 8px solid #2a5d34;
+  border-radius: 12px;
+  padding: 20px 30px;
+  box-shadow: 0 0 20px #4a8a3e inset;
+  text-align: center;
+}
+
+.machine-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Reel container */
+.reel-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #d2f0d6;
+  border: 4px solid #2a5d34;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: inset 0 0 15px #4caf50;
+}
+
+.main-pokemon {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  border: 3px solid #2a5d34;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: 0 0 10px #4caf50 inset;
+}
+
+.peripheral {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  filter: brightness(0) saturate(100%);
+  opacity: 0.5;
+}
+
+.silhouette {
+  filter: brightness(0) saturate(100%) !important;
+}
+
+@keyframes fadeFromBlack {
+  0%   { filter: brightness(0) saturate(100%); }
+  100% { filter: none; }
+}
+
+.fade-from-black {
+  animation: fadeFromBlack 2s ease forwards;
+}
+
+/* Lever styling */
+.lever-container {
+  cursor: pointer;
+  width: 127px;
+  height: 127px;
+}
+
+.lever-container img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  transition: transform 0.15s ease;
+}
+
+.lever-container:active img {
+  transform: translateY(30px) rotate(20deg);
+}
+
+/* Result text */
+#result-container {
+  margin-top: 15px;
+}
+
+#pokedex-entry {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.type-icons-container {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.type-icon {
+  border: 1px solid #2a5d34;
+  border-radius: 6px;
+  background: #e8f7e8;
+  box-shadow: 0 0 4px #4caf50 inset;
+  object-fit: contain;
+}

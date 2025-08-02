@@ -1,0 +1,73 @@
+<!-- Force rebuild -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Celadon Game Corner Slot Machine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <div class="game-container">
+   <div class="title-arc">
+    <h1 class="game-title">The Kanto-Rando</h1>
+   </div>
+
+  <div class="game-wrapper">
+
+    <!-- Left lights -->
+    <div class="lights-column left-lights">
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+    </div>
+
+    <!-- Slot machine -->
+    <div class="game-corner">
+      <div class="machine-frame">
+
+        <!-- Reel -->
+        <div class="reel-container">
+          <img id="above-pokemon" class="peripheral" src="sprites/002.png" alt="Above Pokémon">
+          <img id="reel-pokemon" class="main-pokemon silhouette" src="sprites/001.png" alt="Main Pokémon">
+          <img id="below-pokemon" class="peripheral" src="sprites/003.png" alt="Below Pokémon">
+        </div>
+
+        <!-- Lever -->
+        <div class="lever-container">
+          <img id="lever" src="sprites/lever.png" alt="Lever">
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result-container">
+        <p id="pokedex-entry">#001 Bulbasaur</p>
+        <div id="type-icons-container" class="type-icons-container"></div>
+      </div>
+    </div>
+
+    <!-- Right lights -->
+    <div class="lights-column right-lights">
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+      <div class="light"></div>
+    </div>
+
+  </div>
+
+  <!-- Sounds -->
+  <audio id="lever-pull-sound" src="sounds/lever-pull.mp3" preload="auto"></audio>
+  <audio id="spin-sound" src="sounds/spin.mp3" preload="auto"></audio>
+  <audio id="stop-sound" src="sounds/stop.mp3" preload="auto"></audio>
+  <audio id="chime-sound" src="sounds/chime.wav" preload="auto"></audio>
+  <audio id="bg-music" src="sounds/gamecorner.mp3" preload="auto" loop></audio>
+
+</body>
+</html>
